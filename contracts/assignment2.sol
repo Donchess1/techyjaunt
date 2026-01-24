@@ -10,13 +10,11 @@ contract to_do {
     mapping(address => Todo[]) private todos;
 
     function create_todo (string calldata _actions) external{
-        Todo[msg.sender].push(Todo({actions = _actions;
-        done = false;
-        }));
+        todos[msg.sender].push(Todo({actions : _actions, done = false}));
     }
 
     function view_todo() external view returns (Todo[] memory) {
-        return Todo[msg.sender];
+        return todos[msg.sender];
     }
 
     function mark_done(uint _index) external {
